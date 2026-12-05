@@ -49,6 +49,7 @@ import com.rifsxd.ksunext.ui.component.SwitchItem
 import com.rifsxd.ksunext.ui.util.refreshActivity
 import com.rifsxd.ksunext.ui.util.LocalSnackbarHost
 import com.rifsxd.ksunext.ui.util.LocaleHelper
+import id.thre.ui.isNextHomeStyle
 
 /**
  * @author rifsxd
@@ -58,6 +59,10 @@ import com.rifsxd.ksunext.ui.util.LocaleHelper
 @Destination<RootGraph>
 @Composable
 fun CustomizationScreen(navigator: DestinationsNavigator) {
+    if (isNextHomeStyle()) {
+        NextCustomizationScreen(navigator)
+        return
+    }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     // Bottom bar scroll tracking
     val bottomBarScrollState = LocalScrollState.current

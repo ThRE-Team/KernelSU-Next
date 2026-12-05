@@ -57,6 +57,7 @@ import com.rifsxd.ksunext.ui.component.rememberConfirmDialog
 import com.rifsxd.ksunext.ui.component.rememberCustomDialog
 import com.rifsxd.ksunext.ui.util.*
 import java.util.Locale
+import id.thre.ui.isNextHomeStyle
 
 /**
  * @author weishu
@@ -67,6 +68,10 @@ import java.util.Locale
 @Composable
 fun InstallScreen(navigator: DestinationsNavigator) {
 
+    if (isNextHomeStyle()) {
+        NextInstallScreen(navigator)
+        return
+    }
     var installMethod by remember {
         mutableStateOf<InstallMethod?>(null)
     }

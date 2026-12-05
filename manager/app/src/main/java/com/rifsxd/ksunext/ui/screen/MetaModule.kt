@@ -57,6 +57,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.URL
 import android.content.Intent
+import id.thre.ui.isNextHomeStyle
 
 private const val NET_CONNECT_TIMEOUT_MS = 15_000
 private const val NET_READ_TIMEOUT_MS = 15_000
@@ -90,6 +91,10 @@ sealed class MetaModuleState {
 @Destination<RootGraph>
 @Composable
 fun MetaModuleScreen(navigator: DestinationsNavigator) {
+    if (isNextHomeStyle()) {
+        NextMetaModuleScreen(navigator)
+        return
+    }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     // Bottom bar scroll tracking
     val bottomBarScrollState = LocalScrollState.current

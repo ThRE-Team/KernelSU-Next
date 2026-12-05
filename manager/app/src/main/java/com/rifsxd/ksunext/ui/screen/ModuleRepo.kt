@@ -59,6 +59,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.URL
 import android.content.Intent
+import id.thre.ui.isNextHomeStyle
 
 data class ModuleRepo(
     val name: String,
@@ -124,6 +125,10 @@ private fun loadNonFreeEnabled(context: Context): Boolean {
 @Destination<RootGraph>
 @Composable
 fun ModuleRepoScreen(navigator: DestinationsNavigator) {
+    if (isNextHomeStyle()) {
+        NextModuleRepoScreen(navigator)
+        return
+    }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     val bottomBarScrollState = LocalScrollState.current
     val bottomBarScrollConnection = if (bottomBarScrollState != null) {
