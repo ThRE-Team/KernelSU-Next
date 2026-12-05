@@ -88,6 +88,7 @@ import com.topjohnwu.superuser.io.SuFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import id.thre.ui.isNextHomeStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>

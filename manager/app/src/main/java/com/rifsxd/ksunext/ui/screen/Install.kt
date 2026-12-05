@@ -57,6 +57,7 @@ import com.rifsxd.ksunext.ui.component.rememberConfirmDialog
 import com.rifsxd.ksunext.ui.component.rememberCustomDialog
 import com.rifsxd.ksunext.ui.util.*
 import java.util.Locale
+import id.thre.ui.isNextHomeStyle
 
 /**
  * @author weishu

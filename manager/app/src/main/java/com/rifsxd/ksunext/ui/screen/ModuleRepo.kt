@@ -59,6 +59,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.URL
 import android.content.Intent
+import id.thre.ui.isNextHomeStyle
 
 data class ModuleRepo(
     val name: String,

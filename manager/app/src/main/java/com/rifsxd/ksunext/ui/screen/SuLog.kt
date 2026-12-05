@@ -79,7 +79,7 @@ import com.rifsxd.ksunext.ui.LocalNavBarEnabled
 import com.rifsxd.ksunext.ui.rememberScrollConnection
 import com.rifsxd.ksunext.ui.component.SearchAppBar
 import com.rifsxd.ksunext.ui.screen.NextSulogScreen
-import com.rifsxd.ksunext.ui.screen.isNextHomeStyle
+import id.thre.ui.isNextHomeStyle
 import com.rifsxd.ksunext.ui.util.SulogEntry
 import com.rifsxd.ksunext.ui.util.SulogEventFilter
 import com.rifsxd.ksunext.ui.util.SulogEventType
