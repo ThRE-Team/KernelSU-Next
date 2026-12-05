@@ -546,8 +546,9 @@ private fun NextHomeTopBar(
                 }
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_thre_nod),
+                    painter = painterResource(R.drawable.ic_thre_logo),
                     contentDescription = null,
+                    tint = Color.Unspecified,
                     modifier = Modifier.graphicsLayer {
                         rotationZ = rotation
                     }
