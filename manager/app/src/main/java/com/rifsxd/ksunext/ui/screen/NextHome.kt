@@ -546,7 +546,7 @@ private fun NextHomeTopBar(
                 }
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ksu_next),
+                    painter = painterResource(R.drawable.ic_thre_nod),
                     contentDescription = null,
                     modifier = Modifier.graphicsLayer {
                         rotationZ = rotation
