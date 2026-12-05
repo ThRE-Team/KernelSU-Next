@@ -262,7 +262,7 @@ fun NextInstallScreen(navigator: DestinationsNavigator) {
                         .height(50.dp),
                     shape = RoundedCornerShape(16.dp),
                     enabled = installMethod != null,
-                    onClick = onClickNext
+                    onClick = { onClickNext() }
                 ) {
                     Text(
                         text = stringResource(id = R.string.install_next),
