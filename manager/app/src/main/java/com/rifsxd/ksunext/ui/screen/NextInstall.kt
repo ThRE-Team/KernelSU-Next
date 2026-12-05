@@ -11,18 +11,15 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material3.*
@@ -53,6 +50,10 @@ import com.rifsxd.ksunext.ui.util.ZipUtils
 import com.rifsxd.ksunext.ui.util.getCurrentKmi
 import com.rifsxd.ksunext.ui.util.isAbDevice
 import com.rifsxd.ksunext.ui.util.rootAvailable
+import id.thre.ui.NextBackgroundBox
+import id.thre.ui.NextCard
+import id.thre.ui.NextSimpleTopBar
+import id.thre.ui.rememberNextBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,7 +64,6 @@ fun NextInstallScreen(navigator: DestinationsNavigator) {
     var allowShell by rememberSaveable { mutableStateOf(false) }
     var enableAdb by rememberSaveable { mutableStateOf(false) }
 
-    val context = LocalContext.current
     val cardBorder = rememberNextBorder()
 
     val onInstall = {
@@ -138,7 +138,7 @@ fun NextInstallScreen(navigator: DestinationsNavigator) {
         Scaffold(
             containerColor = if (config.hasCustomBg) Color.Transparent else MaterialTheme.colorScheme.background,
             topBar = {
-                NextInstallTopBar(
+                NextSimpleTopBar(
                     title = stringResource(R.string.install),
                     pillBorder = cardBorder,
                     onBack = dropUnlessResumed { navigator.popBackStack() },
@@ -262,7 +262,7 @@ fun NextInstallScreen(navigator: DestinationsNavigator) {
                         .height(50.dp),
                     shape = RoundedCornerShape(16.dp),
                     enabled = installMethod != null,
-                    onClick = { onClickNext() }
+                    onClick = onClickNext
                 ) {
                     Text(
                         text = stringResource(id = R.string.install_next),
@@ -401,49 +401,4 @@ private fun NextSelectInstallMethod(
             }
         }
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun NextInstallTopBar(
-    title: String,
-    pillBorder: BorderStroke?,
-    onBack: () -> Unit,
-    actions: @Composable RowScope.() -> Unit = {},
-    scrollBehavior: TopAppBarScrollBehavior? = null
-) {
-    val config = rememberNextVisualConfig()
-    TopAppBar(
-        title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Black
-            )
-        },
-        navigationIcon = {
-            Surface(
-                onClick = onBack,
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = config.surfaceOpacity),
-                border = pillBorder,
-                modifier = Modifier.padding(start = 8.dp).size(38.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-        },
-        actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.Transparent,
-            scrolledContainerColor = Color.Transparent
-        ),
-        windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-        scrollBehavior = scrollBehavior
-    )
 }
