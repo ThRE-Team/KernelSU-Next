@@ -412,6 +412,7 @@ void __exit ksu_syscall_hook_manager_exit(void)
 #include "hook_manager.h"
 #include "feature/sucompat.h"
 #include "setuid_hook.h"
+#include "feature/selinux_hide.h"
 
 void __init ksu_syscall_hook_manager_init(void)
 {
