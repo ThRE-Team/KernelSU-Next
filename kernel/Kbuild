@@ -95,9 +95,9 @@ endif
 # Calculate version if git version is available
 ifdef KSU_GIT_VERSION_VALID
 # ksu_version: major * 30000 + git version for historical reasons
-$(eval KSU_VERSION=$(shell expr 30000 + $(KSU_GIT_VERSION) + 555))
+$(eval KSU_VERSION=$(shell expr 30000 + $(KSU_GIT_VERSION) + 808))
 
-NEXT_VERSION := 33555
+NEXT_VERSION := 33808
 NEXT_DIFF := $(shell expr $(KSU_VERSION) - $(NEXT_VERSION))
 NEXT_UAPI_VER := $(shell awk -F'=' '/KERNEL_SU_UAPI_VERSION/ {print $$2; exit}' $(GIT_ROOT)/kernel/uapi/supercall.h | tr -cd '0-9')
 NEXT_COMMIT := $(NEXT_VERSION).$(NEXT_DIFF)-$(NEXT_UAPI_VER)
@@ -107,7 +107,7 @@ ccflags-y += -DKSU_VERSION=$(NEXT_VERSION)
 else
 # If there is no .git directory, use default version
 # $(warning "KSU_GIT_VERSION not defined! It is better to make Next a git repository!")
-KSU_VERSION_FALLBACK := 33555
+KSU_VERSION_FALLBACK := 33808
 $(info --> Next version fallback: $(KSU_VERSION_FALLBACK))
 ccflags-y += -DKSU_VERSION=$(KSU_VERSION_FALLBACK)
 endif
@@ -118,7 +118,7 @@ $(info --> Next tag: $(KSU_VERSION_TAG))
 ccflags-y += -DKSU_VERSION_TAG=\"$(KSU_VERSION_TAG)\"
 else
 # $(warning "KSU_VERSION_TAG not defined! It is better to make Next a git submodule!")
-KSU_VERSION_TAG_FALLBACK := v3.4.2-Stealth
+KSU_VERSION_TAG_FALLBACK := v3.5.0
 $(info --> Next tag fallback: $(KSU_VERSION_TAG_FALLBACK))
 ccflags-y += -DKSU_VERSION_TAG=\"$(KSU_VERSION_TAG_FALLBACK)\"
 endif
